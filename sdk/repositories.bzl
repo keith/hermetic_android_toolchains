@@ -66,10 +66,10 @@ SDK_TAG = tag_class(attrs = {
 })
 
 PLATFORM_TAG = tag_class(attrs = {
-    "version": attr.string(mandatory = True, doc = "Known Android platform version or custom version identifier."),
+    "version": attr.string(mandatory = True, doc = "Known Android SDK Platform package version or custom version identifier."),
     "api_level": attr.string(doc = "Android API level in the SDK layout. Defaults to version."),
-    "url": attr.string(doc = "Custom Android platform archive URL."),
-    "sha256": attr.string(doc = "Custom Android platform archive SHA-256."),
+    "url": attr.string(doc = "Custom Android SDK Platform archive URL."),
+    "sha256": attr.string(doc = "Custom Android SDK Platform archive SHA-256."),
     "strip_prefix": attr.string(doc = "Top-level directory in the custom archive. Defaults to android-<version>."),
 })
 
