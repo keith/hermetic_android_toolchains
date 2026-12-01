@@ -48,6 +48,21 @@ SDK, build-tools, and NDK versions are explicit. Use
 `android.ndk(version = "r25c", api_level = ...)` to specify a different
 API level for the NDK.
 
+To install additional Android platforms into the same `@androidsdk` SDK root,
+add `android.platform` tags alongside the primary `android.sdk` tag:
+
+```starlark
+android.sdk(version = "35", build_tools_version = "35.0.0")
+android.platform(version = "36")
+android.platform(version = "37.0")
+```
+
+The primary `android.sdk` tag still selects the API level and build tools used
+by the Bazel SDK toolchain. Additional platforms are available under
+`@androidsdk//:platforms/android-<version>/...` and in the SDK root exposed to
+other tools. For a platform version absent from `sdk/versions.json`, provide
+`url`, `sha256`, and optionally `strip_prefix` on `android.platform`.
+
 ## Downloading emulators
 
 If you'd like to hermetically download and expose emulator tools and

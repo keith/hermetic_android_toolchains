@@ -19,6 +19,8 @@ exports_files([
     "platforms/android-%{api_level}/framework.aidl",
 ])
 
+%{additional_platform_exports}
+
 toolchain_type(name = "sdk_toolchain_type")
 
 config_feature_flag(

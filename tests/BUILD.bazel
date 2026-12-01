@@ -96,6 +96,7 @@ build_test(
         "@androidsdk//:emulator_images_android_28_x86_64_qemu2_extra",
         "@androidsdk//:platform-tools/adb",
         "@androidsdk//:sdk-toolchain",
+        "@androidsdk//:platforms/android-36/android.jar",
     ] + [
         "@androidsdk//:{}".format(target)
         for target in _SDK_PLATFORM_SPECIFIC_TARGETS + _SDK_HUB_TARGETS
