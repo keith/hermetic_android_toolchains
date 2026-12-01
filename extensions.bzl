@@ -12,6 +12,7 @@ load(
     "//sdk:repositories.bzl",
     "ANDROID_SDK_LICENSE_ENV",
     "EMULATOR_TAG",
+    "PLATFORM_TAG",
     "SDK_TAG",
     "SYSTEM_IMAGE_TAG",
     "hermetic_android_sdk_platform_repository",
@@ -91,6 +92,15 @@ def _ndk_kwargs(tag):
 
 def _android_impl(module_ctx):
     sdk = _sdk_kwargs(_single_root_tag(module_ctx, "sdk"))
+    additional_platforms = []
+    for tag in _root_tags(module_ctx, "platform"):
+        additional_platforms.append(json.encode({
+            "api_level": tag.api_level or tag.version,
+            "sha256": tag.sha256,
+            "strip_prefix": tag.strip_prefix,
+            "url": tag.url,
+            "version": tag.version,
+        }))
     emulator = _emulator_kwargs(_single_root_tag(module_ctx, "emulator"))
     system_images = _system_images_kwargs(_root_tags(module_ctx, "system_image"))
     kwargs = sdk | emulator | system_images
@@ -108,6 +118,7 @@ def _android_impl(module_ctx):
         sdk_platform_repositories[platform] = name
     hermetic_android_sdk_repository(
         name = "androidsdk",
+        additional_platforms = additional_platforms,
         platform_repositories = sdk_platform_repositories,
         **kwargs
     )
@@ -145,6 +156,7 @@ android = module_extension(
     tag_classes = {
         "emulator": EMULATOR_TAG,
         "ndk": NDK_TAG,
+        "platform": PLATFORM_TAG,
         "sdk": SDK_TAG,
         "system_image": SYSTEM_IMAGE_TAG,
     },

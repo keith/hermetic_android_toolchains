@@ -1,6 +1,13 @@
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
 load("@rules_python//python:defs.bzl", "py_test")
 load("//tests:action_command_line_test.bzl", "action_command_line_test")
+load("//tests:platform_files_test.bzl", "platform_files_test")
+
+platform_files_test(
+    name = "additional_platform_files_test",
+    platform_files = "@androidsdk//:platform_files_33",
+    source_properties = "@androidsdk//:platforms/android-33/source.properties",
+)
 
 py_test(
     name = "sdk_versions_sha256_test",
@@ -96,6 +103,10 @@ build_test(
         "@androidsdk//:emulator_images_android_28_x86_64_qemu2_extra",
         "@androidsdk//:platform-tools/adb",
         "@androidsdk//:sdk-toolchain",
+        "@androidsdk//:platforms/android-36/android.jar",
+        "@androidsdk//:platform_files_35",
+        "@androidsdk//:platform_files_33",
+        "@androidsdk//:platforms/android-33/source.properties",
     ] + [
         "@androidsdk//:{}".format(target)
         for target in _SDK_PLATFORM_SPECIFIC_TARGETS + _SDK_HUB_TARGETS

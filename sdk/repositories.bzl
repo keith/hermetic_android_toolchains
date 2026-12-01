@@ -65,6 +65,14 @@ SDK_TAG = tag_class(attrs = {
     ),
 })
 
+PLATFORM_TAG = tag_class(attrs = {
+    "version": attr.string(mandatory = True, doc = "Known Android SDK Platform package version or custom version identifier."),
+    "api_level": attr.string(doc = "Android API level in the SDK layout. Defaults to version."),
+    "url": attr.string(doc = "Custom Android SDK Platform archive URL."),
+    "sha256": attr.string(doc = "Custom Android SDK Platform archive SHA-256."),
+    "strip_prefix": attr.string(doc = "Top-level directory in the custom archive. Defaults to android-<version>."),
+})
+
 EMULATOR_TAG = tag_class(attrs = {
     "version": attr.string(
         doc = "Known Android Emulator version to download and inject into @androidsdk.",
@@ -944,6 +952,23 @@ def _write_platform_package_metadata(rctx, sdk):
         description = _xml_escape(properties["Pkg.Desc"]),
     ))
 
+def _platform_package_rules(api_levels):
+    blocks = []
+    for api_level in api_levels:
+        path = "platforms/android-{}".format(api_level)
+        blocks.append("""exports_files([
+    "{path}/android.jar",
+    "{path}/core-for-system-modules.jar",
+    "{path}/framework.aidl",
+    "{path}/source.properties",
+])
+
+filegroup(
+    name = "platform_files_{api_level}",
+    srcs = glob(["{path}/**"]),
+)""".format(api_level = api_level, path = path))
+    return "\n\n".join(blocks)
+
 def _hermetic_android_sdk_repository_impl(rctx):
     if not rctx.attr.version:
         fail("hermetic_android_sdk_repository requires version.")
@@ -965,6 +990,35 @@ def _hermetic_android_sdk_repository_impl(rctx):
     )
 
     _write_platform_package_metadata(rctx, sdk)
+    additional_api_levels = []
+    for encoded in rctx.attr.additional_platforms:
+        platform = json.decode(encoded)
+        api_level = platform["api_level"]
+        if api_level == sdk["api_level"] or api_level in additional_api_levels:
+            fail("Duplicate Android platform API level {}.".format(repr(api_level)))
+        additional_api_levels.append(api_level)
+        if platform["url"] or platform["sha256"] or platform["strip_prefix"]:
+            if not platform["url"] or not platform["sha256"]:
+                fail("Custom Android platform {} requires both url and sha256.".format(repr(platform["version"])))
+            url = platform["url"]
+            sha256 = platform["sha256"]
+            strip_prefix = platform["strip_prefix"] or "android-{}".format(platform["version"])
+        else:
+            known = versions_json["versions"].get(platform["version"])
+            if not known:
+                fail("Unknown Android platform version {}. Set url and sha256 to use it.".format(repr(platform["version"])))
+            archive = known["platform"]
+            url = archive_url(archive)
+            sha256 = archive["sha256"]
+            strip_prefix = archive.get("strip_prefix", "android-{}".format(platform["version"]))
+        _download_component(
+            rctx,
+            url = url,
+            sha256 = sha256,
+            output = "platforms/android-{}".format(api_level),
+            strip_prefix = strip_prefix,
+        )
+        _write_platform_package_metadata(rctx, {"api_level": api_level})
     rctx.file(".sdk-root", "")
     rctx.symlink(Label("@rules_android//rules/android_sdk_repository:helper.bzl"), "helper.bzl")
     rctx.template(
@@ -972,6 +1026,7 @@ def _hermetic_android_sdk_repository_impl(rctx):
         Label("//sdk:BUILD.sdkredirect.tpl"),
         substitutions = {
             "%{api_level}": sdk["api_level"],
+            "%{platform_packages}": _platform_package_rules([sdk["api_level"]] + additional_api_levels),
             "%{build_tools_directory}": sdk["build_tools_directory"],
             "%{build_tools_version}": sdk["build_tools_version"],
             "%{emulator_aliases}": _emulator_redirect_aliases(rctx, emulator),
@@ -989,6 +1044,7 @@ def _hermetic_android_sdk_repository_impl(rctx):
 hermetic_android_sdk_repository = repository_rule(
     implementation = _hermetic_android_sdk_repository_impl,
     attrs = {
+        "additional_platforms": attr.string_list(),
         "api_level": attr.string(),
         "build_tools_directory": attr.string(),
         "build_tools_sha256s": attr.string_dict(),
