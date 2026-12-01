@@ -952,6 +952,23 @@ def _write_platform_package_metadata(rctx, sdk):
         description = _xml_escape(properties["Pkg.Desc"]),
     ))
 
+def _platform_package_rules(api_levels):
+    blocks = []
+    for api_level in api_levels:
+        path = "platforms/android-{}".format(api_level)
+        blocks.append("""exports_files([
+    "{path}/android.jar",
+    "{path}/core-for-system-modules.jar",
+    "{path}/framework.aidl",
+    "{path}/source.properties",
+])
+
+filegroup(
+    name = "platform_files_{api_level}",
+    srcs = glob(["{path}/**"]),
+)""".format(api_level = api_level, path = path))
+    return "\n\n".join(blocks)
+
 def _hermetic_android_sdk_repository_impl(rctx):
     if not rctx.attr.version:
         fail("hermetic_android_sdk_repository requires version.")
@@ -1009,10 +1026,7 @@ def _hermetic_android_sdk_repository_impl(rctx):
         Label("//sdk:BUILD.sdkredirect.tpl"),
         substitutions = {
             "%{api_level}": sdk["api_level"],
-            "%{additional_platform_exports}": "\n".join([
-                "exports_files([\"platforms/android-{0}/android.jar\", \"platforms/android-{0}/core-for-system-modules.jar\", \"platforms/android-{0}/framework.aidl\"])".format(api_level)
-                for api_level in additional_api_levels
-            ]),
+            "%{platform_packages}": _platform_package_rules([sdk["api_level"]] + additional_api_levels),
             "%{build_tools_directory}": sdk["build_tools_directory"],
             "%{build_tools_version}": sdk["build_tools_version"],
             "%{emulator_aliases}": _emulator_redirect_aliases(rctx, emulator),

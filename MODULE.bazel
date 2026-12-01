@@ -47,6 +47,7 @@ android.sdk(
     version = "35",
 )
 android.platform(version = "36")
+android.platform(version = "33")
 android.emulator(
     version = "36.6.11",
 )

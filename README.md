@@ -60,7 +60,14 @@ android.platform(version = "37.0")
 
 The additional platform packages are available under
 `@androidsdk//:platforms/android-<version>/...` and in the SDK root exposed to
-other tools. For a platform version absent from `sdk/versions.json`, provide
+other tools. For rules that need the complete framework tree in their inputs,
+use `@androidsdk//:platform_files_<api-level>` (for example,
+`@androidsdk//:platform_files_33`). The matching
+`@androidsdk//:platforms/android-<api-level>/source.properties` label exposes
+the framework directory path to runfiles-aware tools. Both targets are
+available for the primary and additional platforms.
+
+For a platform version absent from `sdk/versions.json`, provide
 `url`, `sha256`, and optionally `strip_prefix` on `android.platform`.
 
 ## Downloading emulators
