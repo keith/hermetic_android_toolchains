@@ -1,5 +1,6 @@
 exports_files([
     "BUILD.androidsdk.tpl",
+    "BUILD.sdkfiles.tpl",
     "BUILD.sdkredirect.tpl",
     "versions.json",
 ])

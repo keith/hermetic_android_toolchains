@@ -17,6 +17,11 @@ load(
 
 ANDROID_SDK_LICENSE_ENV = "ACCEPTED_ANDROID_SDK_LICENSE_VERSION"
 
+# The repository with the SDK platform and system images, beside @androidsdk
+# (the toolchain repository, which downloads nothing). The platform
+# repositories name its files.
+SDK_FILES_REPOSITORY = "androidsdk_files"
+
 _SYSTEM_IMAGE_ARCHES = [
     "arm64-v8a",
     "armeabi-v7a",
@@ -377,9 +382,9 @@ def _platform_files(platform, sdk):
         "build-tools/{platform}/{build_tools_directory}/lib/apksigner.jar",
         "build-tools/{platform}/{build_tools_directory}/lib/d8.jar",
         ":build_tools_libs",
-        "@androidsdk//:platforms/android-{api_level}/android.jar",
-        "@androidsdk//:platforms/android-{api_level}/core-for-system-modules.jar",
-        "@androidsdk//:platforms/android-{api_level}/framework.aidl",
+        "@{files_repository}//:platforms/android-{api_level}/android.jar",
+        "@{files_repository}//:platforms/android-{api_level}/core-for-system-modules.jar",
+        "@{files_repository}//:platforms/android-{api_level}/framework.aidl",
     ]
     if build_tools_major_version <= 30:
         base_srcs = [
@@ -407,6 +412,7 @@ def _platform_files(platform, sdk):
                 api_level = sdk["api_level"],
                 build_tools_directory = build_tools_directory,
                 executable_extension = executable_extension,
+                files_repository = SDK_FILES_REPOSITORY,
                 platform = platform,
             ))
             for src in srcs
@@ -488,6 +494,32 @@ alias(
 )
 """.format(api_level = api_level))
     return "\n".join(blocks)
+
+def _optional_java_import_names(api_level):
+    major = int(api_level.split(".")[0])
+    names = []
+    if major >= 23:
+        names.extend(["org_apache_http_legacy-{}".format(api_level), "org_apache_http_legacy"])
+    if major >= 28:
+        names.append("legacy_test-{}".format(api_level))
+    if major >= 29:
+        names.extend(["android_car-{}".format(api_level), "android_car"])
+    return names
+
+def _files_aliases(files_repository, api_level):
+    # Every target the files repository has that this one had before it was
+    # split off, under the same name: what rules_android and an app name.
+    names = [
+        ".sdk-root",
+        "platforms/android-{}/android.jar".format(api_level),
+        "platforms/android-{}/core-for-system-modules.jar".format(api_level),
+        "platforms/android-{}/framework.aidl".format(api_level),
+        "core-for-system-modules-jar",
+    ] + _optional_java_import_names(api_level)
+    return "\n\n".join([
+        _plain_alias(name, external_label(files_repository, name))
+        for name in names
+    ])
 
 def _platform_rules(sdk):
     return "\n".join([_platform_rules_for(platform, sdk) for platform in sdk["platforms"]])
@@ -779,6 +811,21 @@ def _extra_system_image_filegroups(system_images):
         ])
     return "\n\n".join(blocks)
 
+def _system_image_aliases(files_repository, system_images):
+    if not system_images:
+        return ""
+    blocks = []
+    for system_image in system_images:
+        directory = system_image["directory"]
+        arch = directory.split("/")[-1]
+        name = _system_image_target_name(directory)
+        if arch in _RULES_ANDROID_SYSTEM_IMAGE_ARCHES:
+            # rules_android's helper names these with its own arch names
+            name = "{}_{}".format(name[:-len(arch) - 1], _RULES_ANDROID_SYSTEM_IMAGE_ARCHES[arch])
+        for target in [name, "{}_qemu2_extra".format(name)]:
+            blocks.append(_plain_alias(target, external_label(files_repository, target), tags = ["manual"]))
+    return "\n\n".join(blocks)
+
 def _system_image_filegroups(system_images):
     if not system_images:
         return ""
@@ -944,15 +991,14 @@ def _write_platform_package_metadata(rctx, sdk):
         description = _xml_escape(properties["Pkg.Desc"]),
     ))
 
-def _hermetic_android_sdk_repository_impl(rctx):
+def _hermetic_android_sdk_files_repository_impl(rctx):
     if not rctx.attr.version:
-        fail("hermetic_android_sdk_repository requires version.")
+        fail("hermetic_android_sdk_files_repository requires version.")
     if not rctx.attr.build_tools_version:
-        fail("hermetic_android_sdk_repository requires build_tools_version.")
+        fail("hermetic_android_sdk_files_repository requires build_tools_version.")
 
     require_license(rctx, ANDROID_SDK_LICENSE_ENV, "SDK")
     sdk = _resolve_sdk(rctx)
-    emulator = _resolve_emulator(rctx, sdk["platforms"], require_common_platforms = True)
     versions_json = json.decode(rctx.read(rctx.attr._versions_json))
     system_images = _resolve_system_images(rctx, versions_json)
     _download_system_images(rctx, system_images)
@@ -969,16 +1015,76 @@ def _hermetic_android_sdk_repository_impl(rctx):
     rctx.symlink(Label("@rules_android//rules/android_sdk_repository:helper.bzl"), "helper.bzl")
     rctx.template(
         "BUILD.bazel",
+        Label("//sdk:BUILD.sdkfiles.tpl"),
+        substitutions = {
+            "%{api_level}": sdk["api_level"],
+            "%{optional_java_imports}": _optional_java_imports(sdk["api_level"]),
+            "%{system_image_filegroups}": _system_image_filegroups(system_images),
+            "%{toolchain_repository}": rctx.attr.toolchain_repository,
+        },
+    )
+
+    if hasattr(rctx, "repo_metadata"):
+        return rctx.repo_metadata(reproducible = True)
+    return None
+
+hermetic_android_sdk_files_repository = repository_rule(
+    implementation = _hermetic_android_sdk_files_repository_impl,
+    doc = "The SDK platform and system images, which the toolchain repository's aliases name.",
+    attrs = {
+        "api_level": attr.string(),
+        "build_tools_directory": attr.string(),
+        "build_tools_sha256s": attr.string_dict(),
+        "build_tools_strip_prefixes": attr.string_dict(),
+        "build_tools_urls": attr.string_dict(),
+        "build_tools_version": attr.string(mandatory = True),
+        "emulator_version": attr.string(),
+        "platform_tools_sha256s": attr.string_dict(),
+        "platform_tools_urls": attr.string_dict(),
+        "platforms_sha256": attr.string(),
+        "platforms_strip_prefix": attr.string(),
+        "platforms_url": attr.string(),
+        "system_images": attr.string_list(),
+        "toolchain_repository": attr.string(mandatory = True),
+        "version": attr.string(mandatory = True),
+        "_versions_json": attr.label(
+            default = Label("//sdk:versions.json"),
+            allow_single_file = True,
+        ),
+    },
+    environ = [ANDROID_SDK_LICENSE_ENV],
+)
+
+def _hermetic_android_sdk_repository_impl(rctx):
+    # The toolchain repository: toolchains, flags and aliases, nothing
+    # downloaded (the files repository and the platform repositories download,
+    # and check the license), so that registering @androidsdk//:all, which
+    # every build loads, fetches nothing.
+    if not rctx.attr.version:
+        fail("hermetic_android_sdk_repository requires version.")
+    if not rctx.attr.build_tools_version:
+        fail("hermetic_android_sdk_repository requires build_tools_version.")
+
+    sdk = _resolve_sdk(rctx)
+    emulator = _resolve_emulator(rctx, sdk["platforms"], require_common_platforms = True)
+    versions_json = json.decode(rctx.read(rctx.attr._versions_json))
+    system_images = _resolve_system_images(rctx, versions_json)
+    files_repository = rctx.attr.files_repository
+
+    rctx.symlink(Label("@rules_android//rules/android_sdk_repository:helper.bzl"), "helper.bzl")
+    rctx.template(
+        "BUILD.bazel",
         Label("//sdk:BUILD.sdkredirect.tpl"),
         substitutions = {
             "%{api_level}": sdk["api_level"],
             "%{build_tools_directory}": sdk["build_tools_directory"],
             "%{build_tools_version}": sdk["build_tools_version"],
             "%{emulator_aliases}": _emulator_redirect_aliases(rctx, emulator),
+            "%{files_aliases}": _files_aliases(files_repository, sdk["api_level"]),
+            "%{files_repository}": files_repository,
             "%{platform_aliases}": _platform_redirect_aliases(rctx, sdk),
             "%{platform_rules}": _platform_redirect_rules(sdk),
-            "%{optional_java_imports}": _optional_java_imports(sdk["api_level"]),
-            "%{system_image_filegroups}": _system_image_filegroups(system_images),
+            "%{system_image_aliases}": _system_image_aliases(files_repository, system_images),
         },
     )
 
@@ -996,6 +1102,7 @@ hermetic_android_sdk_repository = repository_rule(
         "build_tools_urls": attr.string_dict(),
         "build_tools_version": attr.string(mandatory = True),
         "emulator_version": attr.string(),
+        "files_repository": attr.string(mandatory = True),
         "platform_repositories": attr.string_dict(mandatory = True),
         "platform_tools_sha256s": attr.string_dict(),
         "platform_tools_urls": attr.string_dict(),
@@ -1009,5 +1116,4 @@ hermetic_android_sdk_repository = repository_rule(
             allow_single_file = True,
         ),
     },
-    environ = [ANDROID_SDK_LICENSE_ENV],
 )

@@ -12,8 +12,10 @@ load(
     "//sdk:repositories.bzl",
     "ANDROID_SDK_LICENSE_ENV",
     "EMULATOR_TAG",
+    "SDK_FILES_REPOSITORY",
     "SDK_TAG",
     "SYSTEM_IMAGE_TAG",
+    "hermetic_android_sdk_files_repository",
     "hermetic_android_sdk_platform_repository",
     "hermetic_android_sdk_repository",
 )
@@ -101,13 +103,24 @@ def _android_impl(module_ctx):
         name = "androidsdk_{}".format(platform)
         hermetic_android_sdk_platform_repository(
             name = name,
-            shared_root = "@androidsdk//:.sdk-root",
+            shared_root = "@{}//:.sdk-root".format(SDK_FILES_REPOSITORY),
             platform = platform,
             **kwargs
         )
         sdk_platform_repositories[platform] = name
+    # The SDK platform and system images: fetched only when an Android build
+    # needs them, through @androidsdk's aliases.
+    hermetic_android_sdk_files_repository(
+        name = SDK_FILES_REPOSITORY,
+        toolchain_repository = "androidsdk",
+        **kwargs
+    )
+
+    # The toolchains rules_android registers (@androidsdk//:all): loaded in
+    # every build, so it downloads nothing itself.
     hermetic_android_sdk_repository(
         name = "androidsdk",
+        files_repository = SDK_FILES_REPOSITORY,
         platform_repositories = sdk_platform_repositories,
         **kwargs
     )

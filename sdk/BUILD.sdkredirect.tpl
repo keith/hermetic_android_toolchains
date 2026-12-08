@@ -1,23 +1,24 @@
-"""Generated Android SDK redirect repository."""
+"""Generated Android SDK toolchain repository.
 
-load(
-    ":helper.bzl",
-    "create_system_images_filegroups",
-    "string_flag",
-)
+It holds the toolchains, flags and tools' aliases, and nothing downloaded:
+the SDK platform and system images are in the files repository
+(@%{files_repository}), and build-tools and platform-tools in the per-host
+platform repositories, so registering this repository's toolchains (which
+loads this package in every build) fetches none of them. They are fetched
+when an Android action needs them, through the aliases below.
+"""
+
+load(":helper.bzl", "string_flag")
 load("@bazel_skylib//rules:common_settings.bzl", "bool_flag")
 load("@rules_android//rules:rules.bzl", "android_sdk")
-load("@rules_java//java:defs.bzl", "java_binary", "java_import")
+load("@rules_java//java:defs.bzl", "java_binary")
 load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
 
 package(default_visibility = ["//visibility:public"])
 
-exports_files([
-    ".sdk-root",
-    "platforms/android-%{api_level}/android.jar",
-    "platforms/android-%{api_level}/core-for-system-modules.jar",
-    "platforms/android-%{api_level}/framework.aidl",
-])
+# The files and Java imports of the SDK platform, in the files repository,
+# under the names they had here.
+%{files_aliases}
 
 toolchain_type(name = "sdk_toolchain_type")
 
@@ -69,13 +70,6 @@ string_flag(
 alias(
     name = "has_androidsdk",
     actual = ":always_true",
-)
-
-%{optional_java_imports}
-
-java_import(
-    name = "core-for-system-modules-jar",
-    jars = ["platforms/android-%{api_level}/core-for-system-modules.jar"],
 )
 
 java_binary(
@@ -171,7 +165,7 @@ android_sdk(
         "@platforms//os:windows": ":aidl",
         "//conditions:default": ":aidl_binary",
     }),
-    android_jar = "platforms/android-%{api_level}/android.jar",
+    android_jar = "@%{files_repository}//:platforms/android-%{api_level}/android.jar",
     apksigner = ":apksigner",
     build_tools_version = "%{build_tools_version}",
     dexdump = ":dexdump",
@@ -179,7 +173,7 @@ android_sdk(
         ":dx_standalone_dexer": ":fail",
         "//conditions:default": ":d8_compat_dx",
     }),
-    framework_aidl = "platforms/android-%{api_level}/framework.aidl",
+    framework_aidl = "@%{files_repository}//:platforms/android-%{api_level}/framework.aidl",
     legacy_main_dex_list_generator = ":generate_main_dex_list",
     main_dex_classes = ":main_dex_classes",
     main_dex_list_creator = ":main_dex_list_creator",
@@ -187,7 +181,7 @@ android_sdk(
         ":disallow_proguard": ":fail",
         "//conditions:default": "@remote_java_tools//:proguard",
     }),
-    source_properties = "platforms/android-%{api_level}/source.properties",
+    source_properties = "@%{files_repository}//:platforms/android-%{api_level}/source.properties",
     tags = [
         "__ANDROID_RULES_MIGRATION__",
         "manual",
@@ -204,4 +198,4 @@ toolchain(
     toolchain_type = ":sdk_toolchain_type",
 )
 
-%{system_image_filegroups}
+%{system_image_aliases}
