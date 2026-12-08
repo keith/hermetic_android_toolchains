@@ -1,5 +1,7 @@
 """Shared helpers for Android SDK and NDK repository rules."""
 
+load("@hermetic_android_host//:defs.bzl", "LINUX_HOST_CONSTRAINTS")
+
 ANDROID_PLATFORMS = {
     "darwin": {
         "constraints": [
@@ -9,7 +11,7 @@ ANDROID_PLATFORMS = {
     },
     "linux": {
         "constraints": [
-            ("linux", ["@platforms//os:linux", "@platforms//cpu:x86_64"]),
+            ("linux", LINUX_HOST_CONSTRAINTS),
         ],
         "executable_extension": "",
     },
