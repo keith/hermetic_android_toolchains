@@ -966,7 +966,9 @@ def _hermetic_android_sdk_repository_impl(rctx):
 
     _write_platform_package_metadata(rctx, sdk)
     rctx.file(".sdk-root", "")
-    rctx.symlink(Label("@rules_android//rules/android_sdk_repository:helper.bzl"), "helper.bzl")
+    # The repository's own helper, not rules_android's private one, whose
+    # contents differ between rules_android releases.
+    rctx.symlink(Label("//sdk:sdk_helper.bzl"), "helper.bzl")
     rctx.template(
         "BUILD.bazel",
         Label("//sdk:BUILD.sdkredirect.tpl"),
