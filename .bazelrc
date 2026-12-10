@@ -14,7 +14,7 @@ common --tool_java_runtime_version=17
 common --android_platforms=@rules_android//:arm64-v8a
 
 # Help CI OOMs on Windows
-build:windows --nodesugar_for_android
+build:windows --desugar_for_android=false
 
 mobile-install:linux --adb=external/+android+androidsdk_linux/platform-tools/linux/adb
 mobile-install:macos --adb=external/+android+androidsdk_darwin/platform-tools/darwin/adb
