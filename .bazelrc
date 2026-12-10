@@ -1,5 +1,8 @@
 common --enable_platform_specific_config
 
+common --test_output=errors
+common --verbose_failures
+
 common --check_direct_dependencies=off
 common --module_mirrors=https://bcr.cloudflaremirrors.com
 
