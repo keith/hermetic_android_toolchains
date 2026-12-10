@@ -23,7 +23,7 @@ common --repo_env=ACCEPTED_ANDROID_NDK_LICENSE_VERSION=r25c
 common --@protobuf//bazel/toolchains:prefer_prebuilt_protoc
 common --incompatible_enable_proto_toolchain_resolution
 
-# --remote_header=x-buildbuddy-api-key=<BUILDBUDDY_API_KEY secret>.
+# Pass the BuildBuddy API key with both --remote_header and --bes_header.
 build:buildbuddy --bes_results_url=https://app.buildbuddy.io/invocation/
 build:buildbuddy --bes_backend=grpcs://remote.buildbuddy.io
 build:buildbuddy --experimental_remote_downloader=grpcs://buildbuddy.buildbuddy.io
