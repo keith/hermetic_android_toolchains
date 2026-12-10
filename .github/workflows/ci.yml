@@ -48,7 +48,7 @@ jobs:
         with:
           bazelisk-cache: true
           disk-cache: true
-          repository-cache: true
+          repository-cache: ${{ runner.os != 'Windows' }}
 
       - name: Test
         shell: bash
@@ -78,7 +78,7 @@ jobs:
         with:
           bazelisk-cache: true
           disk-cache: true
-          repository-cache: true
+          repository-cache: ${{ runner.os != 'Windows' }}
 
       - name: Test
         shell: bash
@@ -108,7 +108,7 @@ jobs:
         with:
           bazelisk-cache: true
           disk-cache: true
-          repository-cache: true
+          repository-cache: ${{ runner.os != 'Windows' }}
 
       - name: Test
         shell: bash
@@ -205,7 +205,7 @@ jobs:
         with:
           bazelisk-cache: true
           disk-cache: true
-          repository-cache: true
+          repository-cache: ${{ runner.os != 'Windows' }}
 
       - name: Test
         shell: bash
@@ -259,7 +259,7 @@ jobs:
         with:
           bazelisk-cache: true
           disk-cache: true
-          repository-cache: true
+          repository-cache: ${{ runner.os != 'Windows' }}
 
       - name: Test
         shell: bash
