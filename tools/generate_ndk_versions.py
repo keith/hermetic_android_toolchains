@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Generate ndk/versions.json from Google's Android SDK manifest."""
 
-import base64
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -162,17 +164,21 @@ def _platform_archive(pkg, platform):
     return candidates[0]
 
 
-def _integrity(algorithm, hexdigest):
-    digest = bytes.fromhex(hexdigest)
-    return "{}-{}".format(algorithm, base64.b64encode(digest).decode("ascii"))
+def _download_sha256(url, expected_sha1):
+    print("Downloading {}".format(url), file=sys.stderr)
+    sha1 = hashlib.sha1()
+    sha256 = hashlib.sha256()
+    with urllib.request.urlopen(url, timeout=120) as response:
+        for chunk in iter(lambda: response.read(1024 * 1024), b""):
+            sha1.update(chunk)
+            sha256.update(chunk)
+    if sha1.hexdigest() != expected_sha1:
+        raise ValueError("SHA-1 mismatch for {}".format(url))
+    return sha256.hexdigest()
 
 
 def _archive_json(archive):
-    return {
-        "file": archive["file"],
-        "sha1": archive["sha1"],
-        "integrity": _integrity("sha1", archive["sha1"]),
-    }
+    return {"file": archive["file"], "sha1": archive["sha1"]}
 
 
 def _archives_json(pkg):
@@ -180,6 +186,26 @@ def _archives_json(pkg):
         platform: _archive_json(_platform_archive(pkg, platform))
         for platform in _ARCHIVE_PLATFORMS
     }
+
+
+def _populate_sha256s(versions):
+    downloads = {}
+    pending = []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for version in versions.values():
+            for archive in version["archives"].values():
+                archive.pop("integrity", None)
+                if archive.get("sha256"):
+                    continue
+                url = archive.get("url") or _BASE_URL + archive["file"]
+                key = (url, archive["sha1"])
+                if key not in downloads:
+                    downloads[key] = pool.submit(_download_sha256, *key)
+
+                pending.append((archive, downloads[key]))
+
+        for archive, download in pending:
+            archive["sha256"] = download.result()
 
 
 def _load_existing(path):
@@ -229,6 +255,19 @@ def _generate():
         ),
     }
     merged = _merge_preserving_existing(existing, generated)
+    for version, current in versions.items():
+        pinned = merged["versions"][version]["archives"]
+        for platform, upstream in current["archives"].items():
+            archive = pinned.get(platform)
+            if (
+                archive
+                and archive["file"] == upstream["file"]
+                and archive["sha1"] != upstream["sha1"]
+            ):
+                raise ValueError(
+                    "Upstream SHA-1 changed for {}".format(archive["file"])
+                )
+    _populate_sha256s(merged["versions"])
     merged["aliases"] = dict(
         sorted(merged["aliases"].items(), key=lambda item: _version_key(item[0]))
     )

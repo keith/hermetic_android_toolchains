@@ -3,7 +3,7 @@
 load(
     "//private:utils.bzl",
     "ANDROID_PLATFORMS",
-    "archive_url",
+    "archive_attrs",
     "check_known_platforms",
     "check_matching_platforms",
     "format_platforms",
@@ -59,26 +59,11 @@ def _custom_archives(rctx):
     platforms = sorted(rctx.attr.urls.keys())
     check_matching_platforms(rctx.attr.sha256s, "sha256s", platforms)
     return {
-        "integrities": {},
         "platforms": platforms,
         "sha256s": rctx.attr.sha256s,
         "strip_prefix": rctx.attr.strip_prefix,
         "urls": rctx.attr.urls,
     }
-
-def _known_archive_attrs(archives):
-    urls = {}
-    sha256s = {}
-    integrities = {}
-    for platform, archive in archives.items():
-        urls[platform] = archive_url(archive)
-        if archive.get("integrity"):
-            integrities[platform] = archive["integrity"]
-        elif archive.get("sha256"):
-            sha256s[platform] = archive["sha256"]
-        else:
-            fail("Missing checksum for NDK archive {}.".format(archive.get("file", platform)))
-    return urls, sha256s, integrities
 
 def _resolve_ndk(rctx):
     versions_json = json.decode(rctx.read(rctx.attr._versions_json))
@@ -93,9 +78,8 @@ def _resolve_ndk(rctx):
         if version not in versions:
             fail("Android NDK alias {} resolves to unknown version {}.".format(repr(rctx.attr.version), repr(version)))
         known = versions[version]
-        urls, sha256s, integrities = _known_archive_attrs(known["archives"])
+        urls, sha256s = archive_attrs(known["archives"], include_strip_prefixes = False)
         ndk = {
-            "integrities": integrities,
             "platforms": sorted(urls.keys()),
             "sha256s": sha256s,
             "strip_prefix": known.get("strip_prefix", "android-ndk-{}".format(rctx.attr.version)),
@@ -110,17 +94,11 @@ def _download_ndk(rctx, ndk):
     for platform in ndk["platforms"]:
         if platform not in ndk["urls"]:
             fail("Missing NDK archive for resolved platform {}.".format(platform))
-        kwargs = {
-            "url": ndk["urls"][platform],
-            "stripPrefix": ndk["strip_prefix"],
-        }
-        if platform in ndk.get("integrities", {}):
-            kwargs["integrity"] = ndk["integrities"][platform]
-        elif platform in ndk["sha256s"]:
-            kwargs["sha256"] = ndk["sha256s"][platform]
-        else:
-            fail("Missing NDK archive checksum for resolved platform {}.".format(platform))
-        rctx.download_and_extract(**kwargs)
+        rctx.download_and_extract(
+            url = ndk["urls"][platform],
+            sha256 = ndk["sha256s"][platform],
+            stripPrefix = ndk["strip_prefix"],
+        )
 
 def _clang_resource_dir(rctx, clang_directory):
     for parent in ["lib/clang", "lib64/clang"]:
