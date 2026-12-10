@@ -264,7 +264,9 @@ def _generate():
                 and archive["file"] == upstream["file"]
                 and archive["sha1"] != upstream["sha1"]
             ):
-                raise ValueError("Upstream SHA-1 changed for {}".format(archive["file"]))
+                raise ValueError(
+                    "Upstream SHA-1 changed for {}".format(archive["file"])
+                )
     _populate_sha256s(merged["versions"])
     merged["aliases"] = dict(
         sorted(merged["aliases"].items(), key=lambda item: _version_key(item[0]))
