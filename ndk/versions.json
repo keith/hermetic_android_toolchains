@@ -42,17 +42,17 @@
         "darwin": {
           "file": "android-ndk-r25-beta1-darwin.zip",
           "sha1": "32024b773d65dd445cf8cf52156a331c544ee7e0",
-          "integrity": "sha1-MgJLdz1l3URc+M9SFWozHFRO5+A="
+          "sha256": "678aa4ad4fcb6b63fc78f91a070d59e6dfb7b40488b6aae562bafe9b8beea3fc"
         },
         "linux": {
           "file": "android-ndk-r25-beta1-linux.zip",
           "sha1": "0acca5e8faa47a6c961c358d724a93e33f8d6caf",
-          "integrity": "sha1-Csyl6PqkemyWHDWNckqT4z+NbK8="
+          "sha256": "6d292ff0661e2eab80fd66cc3d81f21a060503c2860ef23f148863ce29f161a1"
         },
         "windows": {
           "file": "android-ndk-r25-beta1-windows.zip",
           "sha1": "a5486182f79696794eb1a216c11f5e29652e72d1",
-          "integrity": "sha1-pUhhgveWlnlOsaIWwR9eKWUuctE="
+          "sha256": "240d0cea6101de5939c1361a449bc0fe985f96c2ad768df791ef83d368bd0b53"
         }
       }
     },
@@ -62,17 +62,17 @@
         "darwin": {
           "file": "android-ndk-r25-beta2-darwin.zip",
           "sha1": "51961d41ffe63ac664edf26b51906ec07213e088",
-          "integrity": "sha1-UZYdQf/mOsZk7fJrUZBuwHIT4Ig="
+          "sha256": "139eea51d60dc5ac1d6d9ec95c7568fa859bba9adce1a3778c0cc5ad6fe5fd94"
         },
         "linux": {
           "file": "android-ndk-r25-beta2-linux.zip",
           "sha1": "3b7435a1a851a4b2dadeafa466f323db9235dd9a",
-          "integrity": "sha1-O3Q1oahRpLLa3q+kZvMj25I13Zo="
+          "sha256": "09236a67f49658898ec8f72dd7eed12cdcd2eeb0b6cc14dc6df850d8c9d9a6e9"
         },
         "windows": {
           "file": "android-ndk-r25-beta2-windows.zip",
           "sha1": "4fd188fdba7413c397bcaa342039d07266c954b6",
-          "integrity": "sha1-T9GI/bp0E8OXvKo0IDnQcmbJVLY="
+          "sha256": "363bd37ad79d225a3ead8f4a3fb4d5b941af7b7f99091b5f3b3c8bb2a9642ea5"
         }
       }
     },
@@ -82,17 +82,17 @@
         "darwin": {
           "file": "android-ndk-r25-beta3-darwin.zip",
           "sha1": "224594abb41357c20cb4a9f4a732c484b2e743ba",
-          "integrity": "sha1-IkWUq7QTV8IMtKn0pzLEhLLnQ7o="
+          "sha256": "90647c7bb81f7e4c6b285d97cd4beb4455bd9ede925592bdea9fab93acb6d032"
         },
         "linux": {
           "file": "android-ndk-r25-beta3-linux.zip",
           "sha1": "79c8db05e20edde0cbb02d2326e7b8405f7eb977",
-          "integrity": "sha1-ecjbBeIO3eDLsC0jJue4QF9+uXc="
+          "sha256": "bbc6da3a4f39e59f752f207e2cc8e9c919d1ab5b6044d9e7d021c98131132315"
         },
         "windows": {
           "file": "android-ndk-r25-beta3-windows.zip",
           "sha1": "7d2c398045f6bbad03f6fb2f2ba419a2a48ab1e7",
-          "integrity": "sha1-fSw5gEX2u60D9vsvK6QZoqSKsec="
+          "sha256": "7d3cca8dd51b687489a0c645c546873fa5cecaa739be88ccfafdb532c3b8281e"
         }
       }
     },
@@ -102,17 +102,17 @@
         "darwin": {
           "file": "android-ndk-r25-beta4-darwin.zip",
           "sha1": "d7f344ecc68518a8178d15b1b80e27bc5c69f00d",
-          "integrity": "sha1-1/NE7MaFGKgXjRWxuA4nvFxp8A0="
+          "sha256": "e23f09f3f7b1f514fd430b020919ed3bcdebe50cfc10a44fce415535a99b96f2"
         },
         "linux": {
           "file": "android-ndk-r25-beta4-linux.zip",
           "sha1": "d13f688fd286709f0d950c75119ec9fcad8a47ff",
-          "integrity": "sha1-0T9oj9KGcJ8NlQx1EZ7J/K2KR/8="
+          "sha256": "db73deb0117b9183749f5f7e2ad710affd5a2bb47d1955bf674b10b26ea211e8"
         },
         "windows": {
           "file": "android-ndk-r25-beta4-windows.zip",
           "sha1": "668b063c7c535c4f8be52c84acebb5779935203b",
-          "integrity": "sha1-ZosGPHxTXE+L5SyErOu1d5k1IDs="
+          "sha256": "853f5526c331d5225ef56f37251b352c4f70574280c7b2f33762f33c17b4cf7e"
         }
       }
     },
@@ -122,17 +122,17 @@
         "darwin": {
           "file": "android-ndk-r25-darwin.zip",
           "sha1": "8c54514c62f635dbbc161e30e21f16bcd22526df",
-          "integrity": "sha1-jFRRTGL2Ndu8Fh4w4h8WvNIlJt8="
+          "sha256": "2373424b91bba4cdd15e4c82e05f77a44ba3617aa3329843958ea3d0e25e62d0"
         },
         "linux": {
           "file": "android-ndk-r25-linux.zip",
           "sha1": "9fce956edb6abd5aca42acf6bbfb21a90a67f75b",
-          "integrity": "sha1-n86VbttqvVrKQqz2u/shqQpn91s="
+          "sha256": "cd661aeda5d9b7cfb6e64bd80737c274d7c1c0d026df2f85be3bf3327b25e545"
         },
         "windows": {
           "file": "android-ndk-r25-windows.zip",
           "sha1": "1da93e7da5803dd8ef47e9283ec2c7b98d34b8da",
-          "integrity": "sha1-Hak+faWAPdjvR+koPsLHuY00uNo="
+          "sha256": "bdb25e75647532f979844f549a33eaf75c54a2cb4367f349be187ae9bfee9234"
         }
       }
     },
@@ -142,17 +142,17 @@
         "darwin": {
           "file": "android-ndk-r25b-darwin.zip",
           "sha1": "248f96de6713cbec8707ee2262d3cf08d14d9fde",
-          "integrity": "sha1-JI+W3mcTy+yHB+4iYtPPCNFNn94="
+          "sha256": "7e12f1f809878d4f5d5a901809277aa31546d36c10730fade2036d7d95b3607a"
         },
         "linux": {
           "file": "android-ndk-r25b-linux.zip",
           "sha1": "e27dcb9c8bcaa77b78ff68c3f23abcf6867959eb",
-          "integrity": "sha1-4n3LnIvKp3t4/2jD8jq89oZ5Wes="
+          "sha256": "403ac3e3020dd0db63a848dcaba6ceb2603bf64de90949d5c4361f848e44b005"
         },
         "windows": {
           "file": "android-ndk-r25b-windows.zip",
           "sha1": "b2e9b5ab2e1434a65ffd85780891878cf5c6fd92",
-          "integrity": "sha1-sum1qy4UNKZf/YV4CJGHjPXG/ZI="
+          "sha256": "c9a72beda4663ab714c9fb3dc06bb9b9f124f2b5199957c86cd6f57eb59fd49a"
         }
       }
     },
@@ -162,17 +162,17 @@
         "darwin": {
           "file": "android-ndk-r25c-darwin.zip",
           "sha1": "75717f3473973c3630e772ec916de380157a593a",
-          "integrity": "sha1-dXF/NHOXPDYw53LskW3jgBV6WTo="
+          "sha256": "b01bae969a5d0bfa0da18469f650a1628dc388672f30e0ba231da5c74245bc92"
         },
         "linux": {
           "file": "android-ndk-r25c-linux.zip",
           "sha1": "53af80a1cce9144025b81c78c8cd556bff42bd0e",
-          "integrity": "sha1-U6+AoczpFEAluBx4yM1Va/9CvQ4="
+          "sha256": "769ee342ea75f80619d985c2da990c48b3d8eaf45f48783a2d48870d04b46108"
         },
         "windows": {
           "file": "android-ndk-r25c-windows.zip",
           "sha1": "18c4a3cd108916f553b1bedad2672f2c6cd85a10",
-          "integrity": "sha1-GMSjzRCJFvVTsb7a0mcvLGzYWhA="
+          "sha256": "f70093964f6cbbe19268f9876a20f92d3a593db3ad2037baadd25fd8d71e84e2"
         }
       }
     },
@@ -182,17 +182,17 @@
         "darwin": {
           "file": "android-ndk-r26-beta1-darwin.zip",
           "sha1": "d6dbb122cf3fc52a64ae0d19d120a01ce0052f3b",
-          "integrity": "sha1-1tuxIs8/xSpkrg0Z0SCgHOAFLzs="
+          "sha256": "de407c5603181e716e9e2e153ba8158e22aae723cbd65ad0bb1939d30e28fea2"
         },
         "linux": {
           "file": "android-ndk-r26-beta1-linux.zip",
           "sha1": "fb5e34313766764d9654b04603e69af813b18799",
-          "integrity": "sha1-+140MTdmdk2WVLBGA+aa+BOxh5k="
+          "sha256": "0d5591dbcc6f5435b6dc4145f5a3c7db832007dede15aba9991bd81ad2324491"
         },
         "windows": {
           "file": "android-ndk-r26-beta1-windows.zip",
           "sha1": "bcdc60cf0149fc862cbb5514e7879d8c46c6e1e0",
-          "integrity": "sha1-vNxgzwFJ/IYsu1UU54edjEbG4eA="
+          "sha256": "0afb6b135fb0d5912a14b86a55ec55c6581ff4bfb86bb1aa949e8694c90d703d"
         }
       }
     },
@@ -202,17 +202,17 @@
         "darwin": {
           "file": "android-ndk-r26-rc1-darwin.zip",
           "sha1": "295be7e8514eff8dae7aa01dc7e9978fa85fa64e",
-          "integrity": "sha1-KVvn6FFO/42ueqAdx+mXj6hfpk4="
+          "sha256": "fe2923ef1861b457d55a2130a14d9d72c7a3753697881eb2d3c38a36acef4afc"
         },
         "linux": {
           "file": "android-ndk-r26-rc1-linux.zip",
           "sha1": "6ec8c08204409fea4853bf0317660caadabfc8b0",
-          "integrity": "sha1-bsjAggRAn+pIU78DF2YMqtq/yLA="
+          "sha256": "af112624f8c5d893d4892ef4867e79def8bdc70d7eee6814e847beffd7f0d83e"
         },
         "windows": {
           "file": "android-ndk-r26-rc1-windows.zip",
           "sha1": "d4f4aa8a863e6e7cc0c433f1ecd8a304da4848a7",
-          "integrity": "sha1-1PSqioY+bnzAxDPx7NijBNpISKc="
+          "sha256": "40f47f3fddf09c4498f3f107280e50e575e274ad0c766390a1468eff2b5d8414"
         }
       }
     },
@@ -222,17 +222,17 @@
         "darwin": {
           "file": "android-ndk-r26-darwin.zip",
           "sha1": "5c74249e80549db0f2feddc58e1838d3d2cc6d42",
-          "integrity": "sha1-XHQknoBUnbDy/t3Fjhg409LMbUI="
+          "sha256": "b2ab2fd17f71e2d2994c8c0ba2e48e99377806e05bf7477093344c26ab71dec0"
         },
         "linux": {
           "file": "android-ndk-r26-linux.zip",
           "sha1": "d3bef08e0e43acd9e7815538df31818692d548bb",
-          "integrity": "sha1-077wjg5DrNnngVU43zGBhpLVSLs="
+          "sha256": "1505c2297a5b7a04ed20b5d44da5665e91bac2b7c0fbcd3ae99b6ccc3a61289a"
         },
         "windows": {
           "file": "android-ndk-r26-windows.zip",
           "sha1": "7fcf5789bc248c130af675720353819f72b02b94",
-          "integrity": "sha1-f89XibwkjBMK9nVyA1OBn3KwK5Q="
+          "sha256": "a748c6634b96991e15cb8902ffa4a498bba2ec6aa8028526de3c4c9dfcf00663"
         }
       }
     },
@@ -242,17 +242,17 @@
         "darwin": {
           "file": "android-ndk-r26b-darwin.zip",
           "sha1": "44df0485bbd565b89585b687bb748521a98f65a8",
-          "integrity": "sha1-RN8EhbvVZbiVhbaHu3SFIamPZag="
+          "sha256": "4b0ea6148a9a2337e62a0c0c7ac59ff1edc38d69b81d9c58251897d23f7fa321"
         },
         "linux": {
           "file": "android-ndk-r26b-linux.zip",
           "sha1": "fdf33d9f6c1b3f16e5459d53a82c7d2201edbcc4",
-          "integrity": "sha1-/fM9n2wbPxblRZ1TqCx9IgHtvMQ="
+          "sha256": "ad73c0370f0b0a87d1671ed2fd5a9ac9acfd1eb5c43a7fbfbd330f85d19dd632"
         },
         "windows": {
           "file": "android-ndk-r26b-windows.zip",
           "sha1": "17453c61a59e848cffb8634f2c7b322417f1732e",
-          "integrity": "sha1-F0U8YaWehIz/uGNPLHsyJBfxcy4="
+          "sha256": "a478d43d4a45d0d345cda6be50d79642b92fb175868d9dc0dfc86181d80f691e"
         }
       }
     },
@@ -262,17 +262,17 @@
         "darwin": {
           "file": "android-ndk-r26c-darwin.zip",
           "sha1": "ceb609baf514614015279b5eee7dffc859426952",
-          "integrity": "sha1-zrYJuvUUYUAVJ5te7n3/yFlCaVI="
+          "sha256": "312756dfcbdbf389d35d651e17ca98683bd36cb83cc7bf7ad51cac5c06bd064b"
         },
         "linux": {
           "file": "android-ndk-r26c-linux.zip",
           "sha1": "7faebe2ebd3590518f326c82992603170f07c96e",
-          "integrity": "sha1-f66+Lr01kFGPMmyCmSYDFw8HyW4="
+          "sha256": "6d6e659834d28bb24ba7ae66148ad05115ebbad7dabed1af9b3265674774fcf6"
         },
         "windows": {
           "file": "android-ndk-r26c-windows.zip",
           "sha1": "f8c8aa6135241954461b2e3629cada4722e13ee7",
-          "integrity": "sha1-+MiqYTUkGVRGGy42KcraRyLhPuc="
+          "sha256": "67d0c7e4ba853e9168584e8640a562af431dcf086c08efef3ec23ee827139303"
         }
       }
     },
@@ -282,17 +282,17 @@
         "darwin": {
           "file": "android-ndk-r26d-darwin.zip",
           "sha1": "cebe7af9bdadc67b8f919d549e9ab269831fd2c9",
-          "integrity": "sha1-zr56+b2txnuPkZ1UnpqyaYMf0sk="
+          "sha256": "ee2d0531685a69164fc0a66705d3a30109223f6fc01f1008ca5d8bc3a32d628d"
         },
         "linux": {
           "file": "android-ndk-r26d-linux.zip",
           "sha1": "fcdad75a765a46a9cf6560353f480db251d14765",
-          "integrity": "sha1-/NrXWnZaRqnPZWA1P0gNslHRR2U="
+          "sha256": "eefeafe7ccf177de7cc57158da585e7af119bb7504a63604ad719e4b2a328b54"
         },
         "windows": {
           "file": "android-ndk-r26d-windows.zip",
           "sha1": "c7ea35ffe916082876611da1a6d5618d15430c29",
-          "integrity": "sha1-x+o1/+kWCCh2YR2hptVhjRVDDCk="
+          "sha256": "9b285da57a36818cb65ea5b93ec74f8138f48a40182ff2994f6aade4580ed597"
         }
       }
     },
@@ -302,17 +302,17 @@
         "darwin": {
           "file": "android-ndk-r27-beta1-darwin.zip",
           "sha1": "0206d7e1c4255c40acc691fad8bf943f055e627e",
-          "integrity": "sha1-AgbX4cQlXECsxpH62L+UPwVeYn4="
+          "sha256": "68fcea4b36f93de9b5fc9f201a330b0e6e0a84365a7e704853659676ce1d5eaa"
         },
         "linux": {
           "file": "android-ndk-r27-beta1-linux.zip",
           "sha1": "35a78f7544ccc72d8438d8ea2feb7f252a062abe",
-          "integrity": "sha1-NaePdUTMxy2EONjqL+t/JSoGKr4="
+          "sha256": "399685efd24136d6790a51b969360e5fcbc0fbc6edc36ba82ac94fe7ea37f245"
         },
         "windows": {
           "file": "android-ndk-r27-beta1-windows.zip",
           "sha1": "147b5b333cc57875e34b88ccd29efbe58963264d",
-          "integrity": "sha1-FHtbMzzFeHXjS4jM0p775YljJk0="
+          "sha256": "9b2fbc3a4ba970613f98b32f0415c4cc4f334a659ba3632f0a00cd010a8a497f"
         }
       }
     },
@@ -322,17 +322,17 @@
         "darwin": {
           "file": "android-ndk-r27-beta2-darwin.zip",
           "sha1": "48af6bb62dbfff2f68b39cf118494ebd5ba3b8ad",
-          "integrity": "sha1-SK9rti2//y9os5zxGElOvVujuK0="
+          "sha256": "c63bd8959d0afecbb37e492faf70b6a6b847e3ed3921997da34c860b93950b9c"
         },
         "linux": {
           "file": "android-ndk-r27-beta2-linux.zip",
           "sha1": "93103e182405b9d7757231a1d9dad58937a6374b",
-          "integrity": "sha1-kxA+GCQFudd1cjGh2drViTemN0s="
+          "sha256": "8c83e189f6f1da431f6ffd55a77f07a3bf2ae41ce9dd7c562a61637bfcd62f10"
         },
         "windows": {
           "file": "android-ndk-r27-beta2-windows.zip",
           "sha1": "30f4103bc32fd28a5b93bb610db0130cfe9ff125",
-          "integrity": "sha1-MPQQO8Mv0opbk7thDbATDP6f8SU="
+          "sha256": "fd8a52783339c3fc8e9e05ac433cc908473c73dc7e4999b9005061488c625117"
         }
       }
     },
@@ -342,17 +342,17 @@
         "darwin": {
           "file": "android-ndk-r27-darwin.zip",
           "sha1": "1a4a8c39c018430ff170657fc1673d895f5e4570",
-          "integrity": "sha1-GkqMOcAYQw/xcGV/wWc9iV9eRXA="
+          "sha256": "2f2ef00b22fe22c1c9c78fda1b38ea7ffa6528e25eac0b70a92f8cb0093143be"
         },
         "linux": {
           "file": "android-ndk-r27-linux.zip",
           "sha1": "5e5cd517bdb98d7e0faf2c494a3041291e71bdcc",
-          "integrity": "sha1-XlzVF725jX4PryxJSjBBKR5xvcw="
+          "sha256": "2f17eb8bcbfdc40201c0b36e9a70826fcd2524ab7a2a235e2c71186c302da1dc"
         },
         "windows": {
           "file": "android-ndk-r27-windows.zip",
           "sha1": "0ea2756e6815356831bda3af358cce4cdb6a981e",
-          "integrity": "sha1-DqJ1bmgVNWgxvaOvNYzOTNtqmB4="
+          "sha256": "342ceafd7581ae26a0bd650a5e0bbcd0aa2ee15eadfd7508b3dedeb1372d7596"
         }
       }
     },
@@ -362,17 +362,17 @@
         "darwin": {
           "file": "android-ndk-r27b-darwin.zip",
           "sha1": "c70c9791b0d258858678f6df31c4319140e2926e",
-          "integrity": "sha1-xwyXkbDSWIWGePbfMcQxkUDikm4="
+          "sha256": "cf9b9eef50841f409f586e7ae12901007c7f545722612065bd63afbab1844152"
         },
         "linux": {
           "file": "android-ndk-r27b-linux.zip",
           "sha1": "6fc476b2e57d7c01ac0c95817746b927035b9749",
-          "integrity": "sha1-b8R2suV9fAGsDJWBd0a5JwNbl0k="
+          "sha256": "33e16af1a6bbabe12cad54b2117085c07eab7e4fa67cdd831805f0e94fd826c1"
         },
         "windows": {
           "file": "android-ndk-r27b-windows.zip",
           "sha1": "3bb7efc850cd0af7707854b7e0d5c3b6a7153703",
-          "integrity": "sha1-O7fvyFDNCvdweFS34NXDtqcVNwM="
+          "sha256": "6fa1fa6e95191eb374d389018b6bbdc9adb835f62f1d2b717001f65e0df8e351"
         }
       }
     },
@@ -382,17 +382,17 @@
         "darwin": {
           "file": "android-ndk-r27c-darwin.zip",
           "sha1": "0217c10ffbec496bb9fbfbb3c6fc2477c6b77297",
-          "integrity": "sha1-AhfBD/vsSWu5+/uzxvwkd8a3cpc="
+          "sha256": "8c5685457c58a88527367d46d3f14e8c727d962c39f85344cff0c0768a73c3b7"
         },
         "linux": {
           "file": "android-ndk-r27c-linux.zip",
           "sha1": "090e8083a715fdb1a3e402d0763c388abb03fb4e",
-          "integrity": "sha1-CQ6Ag6cV/bGj5ALQdjw4irsD+04="
+          "sha256": "59c2f6dc96743b5daf5d1626684640b20a6bd2b1d85b13156b90333741bad5cc"
         },
         "windows": {
           "file": "android-ndk-r27c-windows.zip",
           "sha1": "ac5f7762764b1f15341094e148ad4f847d050c38",
-          "integrity": "sha1-rF93YnZLHxU0EJThSK1PhH0FDDg="
+          "sha256": "27e49f11e0cee5800983d8af8f4acd5bf09987aa6f790d4439dda9f3643d2494"
         }
       }
     },
@@ -402,17 +402,17 @@
         "darwin": {
           "file": "android-ndk-r27d-darwin.zip",
           "sha1": "2970926d705988f79baa9b04c51b4f7914dd8c56",
-          "integrity": "sha1-KXCSbXBZiPebqpsExRtPeRTdjFY="
+          "sha256": "e69092f9d2bfa5d1199039980a14eb91c03cc971ab5c6968fc08a8e6b84e7bb7"
         },
         "linux": {
           "file": "android-ndk-r27d-linux.zip",
           "sha1": "22105e410cf29afcf163760cc95522b9fb981121",
-          "integrity": "sha1-IhBeQQzymvzxY3YMyVUiufuYESE="
+          "sha256": "601246087a682d1944e1e16dd85bc6e49560fe8b6d61255be2829178c8ed15d9"
         },
         "windows": {
           "file": "android-ndk-r27d-windows.zip",
           "sha1": "56607cbccd3642d4a1991f6bb3114a00f884f426",
-          "integrity": "sha1-VmB8vM02QtShmR9rsxFKAPiE9CY="
+          "sha256": "82094f53e66a76b6a9ec4fc35a5076091a92de3b91d13c5d4a7cfdb226304c59"
         }
       }
     },
@@ -422,17 +422,17 @@
         "darwin": {
           "file": "android-ndk-r28-beta1-darwin.zip",
           "sha1": "768dde1389e3245ca5a8a8151161b6d1ee60c78d",
-          "integrity": "sha1-do3eE4njJFylqKgVEWG20e5gx40="
+          "sha256": "2e276fdfa92093a92baef4c4d3ab76587e8e44d236cd3a8cb22f97bc1f8f1548"
         },
         "linux": {
           "file": "android-ndk-r28-beta1-linux.zip",
           "sha1": "92dd6d941340624c4fc702ebc7e7cbd6faeb703d",
-          "integrity": "sha1-kt1tlBNAYkxPxwLrx+fL1vrrcD0="
+          "sha256": "b454aab6f175d02e4b2afc0426c2bdc4265efb70ce5d416425cfc03e6a721eb1"
         },
         "windows": {
           "file": "android-ndk-r28-beta1-windows.zip",
           "sha1": "97328457d44dceae79f1cf488684419e0fec851a",
-          "integrity": "sha1-lzKEV9RNzq558c9IhoRBng/shRo="
+          "sha256": "ba52f2f8fcb2433a3e6088402e65961bb4279d23d334f469329fd1a46ba76ac0"
         }
       }
     },
@@ -442,17 +442,17 @@
         "darwin": {
           "file": "android-ndk-r28-beta2-darwin.zip",
           "sha1": "1b702451e4cae82eb1d5449bc03875b248a47dc6",
-          "integrity": "sha1-G3AkUeTK6C6x1USbwDh1skikfcY="
+          "sha256": "579a6e82e52428828767f5337f8803566360ad01123dd1237fe71add960b365b"
         },
         "linux": {
           "file": "android-ndk-r28-beta2-linux.zip",
           "sha1": "4b901eeb50a76ba521e4eb1e611cb43658b54440",
-          "integrity": "sha1-S5Ae61Cna6Uh5OseYRy0Nli1REA="
+          "sha256": "414c0e85d318780a54c950bf6bbca0d5a7ad521ed588eb12b264f76eceb91f20"
         },
         "windows": {
           "file": "android-ndk-r28-beta2-windows.zip",
           "sha1": "410a9863a8c2559bd4bb1f29517ea525c41859ab",
-          "integrity": "sha1-QQqYY6jCVZvUux8pUX6lJcQYWas="
+          "sha256": "fe8ebf3aefeeeea8586a9782add7f90431a3d1020a8271351c740ddd0badddc8"
         }
       }
     },
@@ -462,17 +462,17 @@
         "darwin": {
           "file": "android-ndk-r28-beta3-darwin.zip",
           "sha1": "cd2f13196082923d2568c9e43f08bc1cbd2f1c76",
-          "integrity": "sha1-zS8TGWCCkj0laMnkPwi8HL0vHHY="
+          "sha256": "c4b8ea4e8a98990e4f0d1cd9b0b3f6d4f9114a529339db30042a9ab2fe57e830"
         },
         "linux": {
           "file": "android-ndk-r28-beta3-linux.zip",
           "sha1": "69348e24577122339b3996d2ef1ac4e6f7f5d627",
-          "integrity": "sha1-aTSOJFdxIjObOZbS7xrE5vf11ic="
+          "sha256": "c998faa6969c55a70168e189afaa463443f35ff87725d0380afcbc63077ffc0b"
         },
         "windows": {
           "file": "android-ndk-r28-beta3-windows.zip",
           "sha1": "72e641edd8ef24b7b3c4935ac0b0340d87251450",
-          "integrity": "sha1-cuZB7djvJLezxJNawLA0DYclFFA="
+          "sha256": "5e3f1d6c77bae81a809a066861783c0264a0598de6861f76bc0a97a99e524a09"
         }
       }
     },
@@ -482,17 +482,17 @@
         "darwin": {
           "file": "android-ndk-r28-darwin.zip",
           "sha1": "da6bbb3d007095658ae61d9d85da8fcc5c0dfb66",
-          "integrity": "sha1-2mu7PQBwlWWK5h2dhdqPzFwN+2Y="
+          "sha256": "19b16241e8e8d4c8e4f3729b8a0a625dd240394e1f1cd072596df891317e22a9"
         },
         "linux": {
           "file": "android-ndk-r28-linux.zip",
           "sha1": "894f469c5192a116d21f412de27966140a530ebc",
-          "integrity": "sha1-iU9GnFGSoRbSH0Et4nlmFApTDrw="
+          "sha256": "a186b67e8810cb949514925e4f7a2255548fb55f5e9b0824a6430d012c1b695b"
         },
         "windows": {
           "file": "android-ndk-r28-windows.zip",
           "sha1": "f79a00c721dc5c15b2bf093d7bb2af96496a42b2",
-          "integrity": "sha1-95oAxyHcXBWyvwk9e7KvlklqQrI="
+          "sha256": "a561d7f0e2f2271fe387d0e8ea2a32afd52cfae257bcb487c860633fbebaec25"
         }
       }
     },
@@ -502,17 +502,17 @@
         "darwin": {
           "file": "android-ndk-r28b-darwin.zip",
           "sha1": "6dec1444aceeadd46cf5e1438c28bcc521fc6668",
-          "integrity": "sha1-bewURKzurdRs9eFDjCi8xSH8Zmg="
+          "sha256": "76d33f698302dce31f59b86e9ed82e87b530f10cc52cbaeb44207473689be309"
         },
         "linux": {
           "file": "android-ndk-r28b-linux.zip",
           "sha1": "f574d3165405bd59ffc5edaadac02689075a729f",
-          "integrity": "sha1-9XTTFlQFvVn/xe2q2sAmiQdacp8="
+          "sha256": "e9f2759862cecfd48c20bbb7d8cfedbb020f4d91b5f78d9a2fc106f7db3c27ed"
         },
         "windows": {
           "file": "android-ndk-r28b-windows.zip",
           "sha1": "c7d82072807fcabbd6ee356476761d8729307185",
-          "integrity": "sha1-x9ggcoB/yrvW7jVkdnYdhykwcYU="
+          "sha256": "7699a87eb141377d9c3375bc1d3c587441bb18268d66da8cb70b186e90f47127"
         }
       }
     },
@@ -522,17 +522,17 @@
         "darwin": {
           "file": "android-ndk-r28c-darwin.zip",
           "sha1": "fc20a6bf15a30fb3428c9b60a7308793a362dc6d",
-          "integrity": "sha1-/CCmvxWjD7NCjJtgpzCHk6Ni3G0="
+          "sha256": "0d4599e8bbf1a1668a0d51a541729b2246360f350018a2081d0b302dbb594f2a"
         },
         "linux": {
           "file": "android-ndk-r28c-linux.zip",
           "sha1": "a7b54a5de87fecd125a17d54f73c446199e72a64",
-          "integrity": "sha1-p7VKXeh/7NEloX1U9zxEYZnnKmQ="
+          "sha256": "dfb20d396df28ca02a8c708314b814a4d961dc9074f9a161932746f815aa552f"
         },
         "windows": {
           "file": "android-ndk-r28c-windows.zip",
           "sha1": "086bba43ff2f5eb0e387b15c8278bb4e0d89ba1d",
-          "integrity": "sha1-CGu6Q/8vXrDjh7Fcgni7Tg2Juh0="
+          "sha256": "6bec98ac2354d8a919760889a1a41d020132e5e8cfa1b1fe51610a72c36a466b"
         }
       }
     },
@@ -542,17 +542,17 @@
         "darwin": {
           "file": "android-ndk-r29-beta1-darwin.zip",
           "sha1": "485c42ff6a04ef0ec9612420b3226de443f46e7a",
-          "integrity": "sha1-SFxC/2oE7w7JYSQgsyJt5EP0bno="
+          "sha256": "3ef07b820591b8c838dff8ddb3d127d82d20730f51230b373c5bdfb4046a1de9"
         },
         "linux": {
           "file": "android-ndk-r29-beta1-linux.zip",
           "sha1": "ec2d8801e42009edf66be853c1bab9ba216378f9",
-          "integrity": "sha1-7C2IAeQgCe32a+hTwbq5uiFjePk="
+          "sha256": "0bbaf4d0632152dcdcf3d0a5d385c760949898c88488375b18971dd669094388"
         },
         "windows": {
           "file": "android-ndk-r29-beta1-windows.zip",
           "sha1": "90347ffa01dd1833b9ff116865958976fd66c264",
-          "integrity": "sha1-kDR/+gHdGDO5/xFoZZWJdv1mwmQ="
+          "sha256": "7a7b892020da50e7392409073ac786e2677751579cee2fe63e2cd94f8ddce28c"
         }
       }
     },
@@ -562,17 +562,17 @@
         "darwin": {
           "file": "android-ndk-r29-beta2-darwin.zip",
           "sha1": "09be4f8fb626a9c93415198ea8e75d8d82f528fa",
-          "integrity": "sha1-Cb5Pj7Ymqck0FRmOqOddjYL1KPo="
+          "sha256": "915816ab7ffd9bae1bc8a1827595c456abb970c3d7330f9887329aca74abf0e9"
         },
         "linux": {
           "file": "android-ndk-r29-beta2-linux.zip",
           "sha1": "06c29d6764526fb51407d08fcead41247ddd3b70",
-          "integrity": "sha1-BsKdZ2RSb7UUB9CPzq1BJH3dO3A="
+          "sha256": "dcfe0f2949d15a99fefd904658c6df136d2f93cc02b811f6f711aca94983b845"
         },
         "windows": {
           "file": "android-ndk-r29-beta2-windows.zip",
           "sha1": "59b665f7506f1079771393f2c90f3cb29817ecfb",
-          "integrity": "sha1-WbZl91BvEHl3E5PyyQ88spgX7Ps="
+          "sha256": "c05af6684eca7211c82ecb2d8facca8f4f4f97cbefc05dfda9f143a790ed4e20"
         }
       }
     },
@@ -582,17 +582,17 @@
         "darwin": {
           "file": "android-ndk-r29-beta3-darwin.zip",
           "sha1": "f1a4894f0ae115827539c0da251e78df565d9abd",
-          "integrity": "sha1-8aSJTwrhFYJ1OcDaJR5431Zdmr0="
+          "sha256": "8e9db80c3691fef72ca0c01768d87b5aca2afba80de1dd99289ef646e9e0a725"
         },
         "linux": {
           "file": "android-ndk-r29-beta3-linux.zip",
           "sha1": "277ccc0f9c56b05dd88e0af39446cd9402b13b0c",
-          "integrity": "sha1-J3zMD5xWsF3YjgrzlEbNlAKxOww="
+          "sha256": "ca0eaac8f992635a4a74c2927e2e76d788f18b8ba52c668ddc7f675fe6265d48"
         },
         "windows": {
           "file": "android-ndk-r29-beta3-windows.zip",
           "sha1": "51b40aa57d8058d901e70357734651ecc69d705a",
-          "integrity": "sha1-UbQKpX2AWNkB5wNXc0ZR7MadcFo="
+          "sha256": "02a7c77197fad386807f442c9f7c791041a10f050d0c446b46dd0e9e77112ff5"
         }
       }
     },
@@ -602,17 +602,17 @@
         "darwin": {
           "file": "android-ndk-r29-beta4-darwin.zip",
           "sha1": "7e9dce149b885efa43760830edd52f347d2e954c",
-          "integrity": "sha1-fp3OFJuIXvpDdggw7dUvNH0ulUw="
+          "sha256": "b6d3eb9791ed6a475106e19696d134ce8cbbaaf2ca0289bcfcc0eb2613cb2080"
         },
         "linux": {
           "file": "android-ndk-r29-beta4-linux.zip",
           "sha1": "ecba553458e222a7c9b24945a3690e80a4730104",
-          "integrity": "sha1-7LpVNFjiIqfJsklFo2kOgKRzAQQ="
+          "sha256": "c5db6031a549b5274eed920c45ee3c7da1ac3f1f416cbb512dd9d88417bdf009"
         },
         "windows": {
           "file": "android-ndk-r29-beta4-windows.zip",
           "sha1": "c99b0f02915cd47ba1b64f4ab3f0daf02281a9c7",
-          "integrity": "sha1-yZsPApFc1Huhtk9Ks/Da8CKBqcc="
+          "sha256": "3fd0876b54200e52bd540b3a68373ccdc96864c2ac8416b8a45ebb0b554bb868"
         }
       }
     },
@@ -622,17 +622,17 @@
         "darwin": {
           "file": "android-ndk-r29-darwin.zip",
           "sha1": "03d29fbb57e3c05a7d53597dd011d856c1456a4f",
-          "integrity": "sha1-A9Kfu1fjwFp9U1l90BHYVsFFak8="
+          "sha256": "ce5e4b100ec5fe5be4eb3edcb2c02528824ff9cda3860f5304619be6c3da34d3"
         },
         "linux": {
           "file": "android-ndk-r29-linux.zip",
           "sha1": "87e2bb7e9be5d6a1c6cdf5ec40dd4e0c6d07c30b",
-          "integrity": "sha1-h+K7fpvl1qHGzfXsQN1ODG0Hwws="
+          "sha256": "4abbbcdc842f3d4879206e9695d52709603e52dd68d3c1fff04b3b5e7a308ecf"
         },
         "windows": {
           "file": "android-ndk-r29-windows.zip",
           "sha1": "ab3bb30fbb9e6903666d60c55d11e78b04e07472",
-          "integrity": "sha1-qzuzD7ueaQNmbWDFXRHniwTgdHI="
+          "sha256": "4f83a1a87ea0d33ae2b43812ce27b768be949bc78acf90b955134d19e3068f1c"
         }
       }
     },
@@ -642,17 +642,17 @@
         "darwin": {
           "file": "android-ndk-r30-beta1-darwin.zip",
           "sha1": "61f0ae7b4b6fdb732a642560b19e7fd5680fb257",
-          "integrity": "sha1-YfCue0tv23MqZCVgsZ5/1WgPslc="
+          "sha256": "e4d0106b49c358bfeac557a89623cd135389e304833dce9d58562a63bda464ec"
         },
         "linux": {
           "file": "android-ndk-r30-beta1-linux.zip",
           "sha1": "26b746e5a1e7ac3371f2a862a2f52a7c0740aa8a",
-          "integrity": "sha1-JrdG5aHnrDNx8qhiovUqfAdAqoo="
+          "sha256": "d90fefe472186aa999942a76cb595537548aafdb449494ecd2cf455c9b3f95a5"
         },
         "windows": {
           "file": "android-ndk-r30-beta1-windows.zip",
           "sha1": "ec410335aac74d182b369a62c18079187b191149",
-          "integrity": "sha1-7EEDNarHTRgrNppiwYB5GHsZEUk="
+          "sha256": "7c7666550238eaca4037cfa51e87b7bc2bb849d16a4ee07fb92c36d70883eab1"
         }
       }
     },
@@ -662,17 +662,17 @@
         "darwin": {
           "file": "android-ndk-r30-beta2-darwin.zip",
           "sha1": "8742eb5075240884f74ed29ccd99d7a1f6852a6b",
-          "integrity": "sha1-h0LrUHUkCIT3TtKczZnXofaFKms="
+          "sha256": "75de398e69df81a39c47d1132dee4bb6b3c6ec0dce43a1fd5f4c4861a74ee234"
         },
         "linux": {
           "file": "android-ndk-r30-beta2-linux.zip",
           "sha1": "069427047d18cc6e44369cd7b8e711bfc2c7a3b5",
-          "integrity": "sha1-BpQnBH0YzG5ENpzXuOcRv8LHo7U="
+          "sha256": "3827b0acab65a4559d92bc07b05a409d57d1925c835b8e6fd741cda08ca41515"
         },
         "windows": {
           "file": "android-ndk-r30-beta2-windows.zip",
           "sha1": "5b5e308db4cfd7a51f5524f464dedec20682b5ed",
-          "integrity": "sha1-W14wjbTP16UfVST0ZN7ewgaCte0="
+          "sha256": "e2c01b70794365a95ad84b5a68b7a52df11b7672097fc3f487cdfd205483d6b5"
         }
       }
     },
@@ -682,17 +682,17 @@
         "darwin": {
           "file": "android-ndk-r30-beta3-darwin.zip",
           "sha1": "f92d3e9526d0a62ab48bab66c0b942ee094e9f2c",
-          "integrity": "sha1-+S0+lSbQpiq0i6tmwLlC7glOnyw="
+          "sha256": "999867b2ca092a052d73353971a3b367ffc07e28cbf6be2d36e7c457e48c5030"
         },
         "linux": {
           "file": "android-ndk-r30-beta3-linux.zip",
           "sha1": "f66e852ac01a57f74bcf6fd96dcea04dda5ea392",
-          "integrity": "sha1-9m6FKsAaV/dLz2/Zbc6gTdpeo5I="
+          "sha256": "2698cca1e9f161048ecd84e1e70a556e1aa00b78409473d4c1e87969d40c3efc"
         },
         "windows": {
           "file": "android-ndk-r30-beta3-windows.zip",
           "sha1": "b89c9a0d141382a8311669a01db4af88b4067a8d",
-          "integrity": "sha1-uJyaDRQTgqgxFmmgHbSviLQGeo0="
+          "sha256": "3da607c55951ed0fabbde239e7a77b3d9e9caf1d68214460bd4354573ffb7ee5"
         }
       }
     },
@@ -702,17 +702,17 @@
         "darwin": {
           "file": "android-ndk-r30-darwin.zip",
           "sha1": "c060be96767eefbb8e0a27796d6f43115fc1a0c4",
-          "integrity": "sha1-wGC+lnZ+77uOCid5bW9DEV/BoMQ="
+          "sha256": "d125634de97b26deb1e1bb1a562f9d839aa5803d1784a1e414485f5ccbe6739f"
         },
         "linux": {
           "file": "android-ndk-r30-linux.zip",
           "sha1": "5107f898313790e449e87eee2183d9a20602dee9",
-          "integrity": "sha1-UQf4mDE3kORJ6H7uIYPZogYC3uk="
+          "sha256": "753611f410d002cfcd3f3dc2ef49aad532089d3180b436c060a90bf0fcb64df2"
         },
         "windows": {
           "file": "android-ndk-r30-windows.zip",
           "sha1": "9bf167a1985fa7d4a036186b78f702eab9179408",
-          "integrity": "sha1-m/FnoZhfp9SgNhhrePcC6rkXlAg="
+          "sha256": "b830098aaf18b67a42eb831c404e15e5f2990a474f054ac145b0bc957ac6d729"
         }
       }
     }

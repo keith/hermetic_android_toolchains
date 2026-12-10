@@ -2,6 +2,8 @@
 """Tests that version metadata updates are additive."""
 
 import copy
+import hashlib
+import io
 import unittest
 from unittest import mock
 
@@ -139,7 +141,13 @@ class GenerateNdkVersionsTest(unittest.TestCase):
             "versions": {
                 "25.0.1": {
                     "strip_prefix": "existing",
-                    "archives": {"linux": {"existing": "archive"}},
+                    "archives": {
+                        "linux": {
+                            "file": "retired.zip",
+                            "sha1": "11" * 20,
+                            "sha256": "22" * 32,
+                        }
+                    },
                 }
             },
         }
@@ -168,6 +176,11 @@ class GenerateNdkVersionsTest(unittest.TestCase):
                 "_parse_packages",
                 return_value=(manifest_versions, aliases),
             ),
+            mock.patch.object(
+                generate_ndk_versions,
+                "_download_sha256",
+                return_value="33" * 32,
+            ) as download,
         ):
             actual = generate_ndk_versions._generate()
 
@@ -176,6 +189,29 @@ class GenerateNdkVersionsTest(unittest.TestCase):
         self.assertEqual(actual["aliases"]["r26"], "26.0.2")
         self.assertIn("25.0.9", actual["versions"])
         self.assertIn("26.0.2", actual["versions"])
+
+        self.assertEqual(download.call_count, 6)
+        self.assertEqual(
+            actual["versions"]["26.0.2"]["archives"]["linux"],
+            {"file": "r26-linux.zip", "sha1": sha1, "sha256": "33" * 32},
+        )
+
+    def test_download_sha256_checks_upstream_sha1(self):
+        data = b"NDK archive"
+        url = "https://example.com/ndk.zip"
+        with mock.patch.object(
+            generate_ndk_versions.urllib.request,
+            "urlopen",
+            side_effect=lambda *args, **kwargs: io.BytesIO(data),
+        ):
+            self.assertEqual(
+                generate_ndk_versions._download_sha256(
+                    url, hashlib.sha1(data).hexdigest()
+                ),
+                hashlib.sha256(data).hexdigest(),
+            )
+            with self.assertRaisesRegex(ValueError, "SHA-1 mismatch"):
+                generate_ndk_versions._download_sha256(url, "00" * 20)
 
 
 if __name__ == "__main__":
