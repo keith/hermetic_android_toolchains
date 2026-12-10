@@ -20,7 +20,7 @@ rules_java_toolchains = use_extension("@rules_java//java:extensions.bzl", "toolc
 use_repo(rules_java_toolchains, "remote_java_tools")
 
 # https://github.com/bazelbuild/rules_android/issues/485
-bazel_dep(name = "rules_jvm_external", version = "7.0", dev_dependency = True)
+bazel_dep(name = "rules_jvm_external", version = "7.2", dev_dependency = True)
 
 maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven", dev_dependency = True)
 maven.install(
