@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.thinlto">
+    <uses-sdk android:minSdkVersion="23" />
+    <application android:hasCode="false" />
+</manifest>

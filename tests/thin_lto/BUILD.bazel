@@ -1,4 +1,5 @@
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
+load("@rules_android//rules:rules.bzl", "android_binary")
 load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
 load("//tests:action_command_line_test.bzl", "thin_lto_action_command_line_test")
@@ -60,6 +61,7 @@ thin_lto_action_command_line_test(
 cc_library(
     name = "library",
     srcs = ["library.c"],
+    features = ["thin_lto"],
     tags = ["manual"],
 )
 
@@ -76,4 +78,21 @@ cc_binary(
     linkshared = True,
     tags = ["manual"],
     deps = [":library"],
+)
+
+# Building a cc_library with thin_lto through a android_binary has a different
+# code path than building it directly targeting android
+android_binary(
+    name = "app",
+    testonly = True,
+    custom_package = "com.example.thinlto",
+    features = ["thin_lto"],
+    manifest = "AndroidManifest.xml",
+    tags = ["manual"],
+    deps = [":library"],
+)
+
+build_test(
+    name = "android_binary_build_test",
+    targets = [":app"],
 )
