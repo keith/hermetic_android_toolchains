@@ -16,6 +16,9 @@ bazel_dep(name = "llvm", version = "0.8.11", dev_dependency = True)
 bazel_dep(name = "protobuf", version = "35.1", dev_dependency = True)
 bazel_dep(name = "rules_python", version = "2.0.3", dev_dependency = True)
 
+android_host = use_extension("//private:host.bzl", "android_host")
+use_repo(android_host, "hermetic_android_host")
+
 rules_java_toolchains = use_extension("@rules_java//java:extensions.bzl", "toolchains")
 use_repo(rules_java_toolchains, "remote_java_tools")
 

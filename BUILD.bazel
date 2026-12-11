@@ -1,3 +1,4 @@
+load("@hermetic_android_host//:defs.bzl", "LINUX_HOST_CONSTRAINTS")
 load(
     "@rules_java//toolchains:default_java_toolchain.bzl",
     "DEFAULT_TOOLCHAIN_CONFIGURATION",
@@ -8,10 +9,7 @@ package(default_visibility = ["//visibility:public"])
 
 config_setting(
     name = "platform_linux",
-    constraint_values = [
-        "@platforms//os:linux",
-        "@platforms//cpu:x86_64",
-    ],
+    constraint_values = LINUX_HOST_CONSTRAINTS,
 )
 
 config_setting(
