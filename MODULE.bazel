@@ -12,12 +12,6 @@ bazel_dep(name = "rules_cc", version = "0.2.17")
 bazel_dep(name = "rules_java", version = "9.3.0")
 bazel_dep(name = "rules_shell", version = "0.6.1")
 
-single_version_override(
-    module_name = "rules_cc",
-    patch_strip = 1,
-    patches = ["//private:rules_cc_split_configuration.patch"],
-)
-
 bazel_dep(name = "llvm", version = "0.8.11", dev_dependency = True)
 bazel_dep(name = "protobuf", version = "35.1", dev_dependency = True)
 bazel_dep(name = "rules_python", version = "2.0.3", dev_dependency = True)
