@@ -108,6 +108,7 @@ def _android_impl(module_ctx):
             **kwargs
         )
         sdk_platform_repositories[platform] = name
+    
     # The SDK platform and system images: fetched only when an Android build
     # needs them, through @androidsdk's aliases.
     hermetic_android_sdk_files_repository(
