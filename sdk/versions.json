@@ -403,6 +403,16 @@
         "file": "sys-img/android/x86_64-37.0_r06.zip",
         "sha256": "a80ad9f0f8b487df146df1c1412ee4744ba95dde471b601843b8039616be28d2",
         "strip_prefix": "x86_64"
+      },
+      "android-37.2/default/arm64-v8a": {
+        "file": "sys-img/android/arm64-v8a-37.2_r08.zip",
+        "sha256": "70c5c0b94e7955100b14afcf4ebf7e509f8c4f6cf04a5065ab62e51db9a2c104",
+        "strip_prefix": "arm64-v8a"
+      },
+      "android-37.2/default/x86_64": {
+        "file": "sys-img/android/x86_64-37.2_r08.zip",
+        "sha256": "8c64fba67c1ddd296c57fbe1ce2f487bafb99792ff28a10337b714a058113475",
+        "strip_prefix": "x86_64"
       }
     }
   },
