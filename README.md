@@ -44,6 +44,14 @@ common --repo_env=ACCEPTED_ANDROID_SDK_LICENSE_VERSION=37.0
 common --repo_env=ACCEPTED_ANDROID_NDK_LICENSE_VERSION=r29
 ```
 
+Google only ships x86_64 builds of the Linux SDK and NDK, so by default
+they're only used on x86_64 Linux hosts. On other CPUs with binfmt_misc
+and qemu-user set up to run x86_64 binaries, you can opt in with:
+
+```
+common --repo_env=HERMETIC_ANDROID_ALLOW_ANY_LINUX_CPU=1
+```
+
 SDK, build-tools, and NDK versions are explicit. Use
 `android.ndk(version = "r25c", api_level = ...)` to specify a different
 API level for the NDK.
