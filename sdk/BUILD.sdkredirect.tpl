@@ -20,6 +20,19 @@ package(default_visibility = ["//visibility:public"])
 # under the names they had here.
 %{files_aliases}
 
+# Exposes downloaded target-independent payloads separately from toolchain rules.
+filegroup(
+    name = "platform_files",
+    srcs = glob(["platforms/**"], allow_empty = True),
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "system_image_files",
+    srcs = glob(["system-images/**"], allow_empty = True),
+    visibility = ["//visibility:public"],
+)
+
 toolchain_type(name = "sdk_toolchain_type")
 
 config_feature_flag(
